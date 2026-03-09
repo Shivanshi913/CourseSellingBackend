@@ -1,0 +1,4 @@
+import type { Request, Response, NextFunction } from "express";
+declare const userMiddleware: (req: Request, res: Response, next: NextFunction) => Response<any, Record<string, any>> | undefined;
+export default userMiddleware;
+//# sourceMappingURL=user.d.ts.map

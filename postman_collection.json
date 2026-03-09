@@ -1,0 +1,105 @@
+{
+  "info": { "name": "BackendLearning API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "item": [
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "User Signup",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "http://localhost:3000/api/v1/user/signup",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"Pass@1234\",\n  \"firstname\": \"John\",\n  \"lastname\": \"Doe\"\n}"
+            }
+          }
+        },
+        {
+          "name": "User Signin",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "http://localhost:3000/api/v1/user/signin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"Pass@1234\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Admin Signup",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "http://localhost:3000/api/v1/admin/signup",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"Admin@123\",\n  \"firstname\": \"Admin\",\n  \"lastname\": \"User\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Admin Signin",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "http://localhost:3000/api/v1/admin/signin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"Admin@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Course (needs admin token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "token", "value": "{{admin_token}}" }
+            ],
+            "url": "http://localhost:3000/api/v1/admin/course",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Intro to Node\",\n  \"description\": \"Learn Node.js basics\",\n  \"price\": 29.99,\n  \"imageUrl\": \"https://example.com/course.png\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Course",
+      "item": [
+        {
+          "name": "Preview Courses (no auth)",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/v1/course/preview"
+          }
+        },
+        {
+          "name": "Purchase Course (needs user token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "token", "value": "{{user_token}}" }
+            ],
+            "url": "http://localhost:3000/api/v1/course/purchase",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseId\": \"<paste-course-id-from-preview>\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
